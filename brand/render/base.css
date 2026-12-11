@@ -1,0 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;800&family=DejaVu+Sans:wght@700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100vw;height:100vh;overflow:hidden}
+body{background:#04140f;display:flex;align-items:center;justify-content:center}
