@@ -7,6 +7,47 @@ WA_DISPLAY = "+966 50 938 4995"
 SITE = "https://elsayed1334.github.io/meamar/"
 works_html, n = works.section()
 
+
+def iso_cluster():
+    """مدينة معمارية أيزومترية 3D كـ SVG (بدون مكتبات)."""
+    def cube(cx, cy, a, h, cls):
+        top = f"{cx},{cy-h} {cx+a},{cy-h+a*0.5} {cx},{cy-h+a} {cx-a},{cy-h+a*0.5}"
+        left = f"{cx-a},{cy-h+a*0.5} {cx},{cy-h+a} {cx},{cy+a} {cx-a},{cy+a*0.5}"
+        right = f"{cx},{cy-h+a} {cx+a},{cy-h+a*0.5} {cx+a},{cy+a*0.5} {cx},{cy+a}"
+        return (f'<polygon points="{top}" fill="url(#t{cls})" stroke="rgba(255,255,255,.14)" stroke-width="1"/>'
+                f'<polygon points="{left}" fill="url(#l{cls})" stroke="rgba(255,255,255,.10)" stroke-width="1"/>'
+                f'<polygon points="{right}" fill="url(#r{cls})" stroke="rgba(255,255,255,.10)" stroke-width="1"/>')
+
+    towers = [
+        (196, 402, 42, 150, "Q"),
+        (284, 418, 50, 232, "Q"),
+        (368, 400, 40, 112, "Q"),
+        (238, 432, 33, 68, "Q"),
+        (330, 442, 31, 52, "Q"),
+        (432, 420, 29, 78, "L"),
+        (154, 424, 28, 62, "Q"),
+    ]
+    body = "".join(cube(*t) for t in towers)
+    defs = """<defs>
+  <linearGradient id="tQ" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5CF6DC"/><stop offset="1" stop-color="#23C6AE"/></linearGradient>
+  <linearGradient id="lQ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14A891"/><stop offset="1" stop-color="#0C6E62"/></linearGradient>
+  <linearGradient id="rQ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B7A6C"/><stop offset="1" stop-color="#073F38"/></linearGradient>
+  <linearGradient id="tL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4FF9B"/><stop offset="1" stop-color="#B7E545"/></linearGradient>
+  <linearGradient id="lL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC93A"/><stop offset="1" stop-color="#6E9226"/></linearGradient>
+  <linearGradient id="rL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7BA52B"/><stop offset="1" stop-color="#4E6B18"/></linearGradient>
+  <radialGradient id="floorG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="rgba(46,230,200,.22)"/><stop offset="1" stop-color="rgba(46,230,200,0)"/></radialGradient>
+</defs>"""
+    floor = ('<ellipse class="iso-floor" cx="284" cy="430" rx="230" ry="70" fill="url(#floorG)"/>'
+             '<ellipse cx="284" cy="430" rx="196" ry="56" fill="none" stroke="rgba(46,230,200,.22)" stroke-width="1.2"/>'
+             '<ellipse cx="284" cy="430" rx="140" ry="40" fill="none" stroke="rgba(200,245,96,.14)" stroke-width="1"/>')
+    ring = ('<g class="iso-ring"><circle cx="284" cy="300" r="168" fill="none" '
+            'stroke="rgba(46,230,200,.20)" stroke-width="1.4" stroke-dasharray="6 14"/>'
+            '<circle cx="284" cy="300" r="196" fill="none" stroke="rgba(200,245,96,.13)" '
+            'stroke-width="1" stroke-dasharray="2 22"/></g>')
+    return (f'<svg viewBox="0 0 560 480" role="img" aria-label="مجسمات معمارية ثلاثية الأبعاد">'
+            f'{defs}{floor}{ring}<g class="iso-towers">{body}</g></svg>')
+
+ISO = iso_cluster()
 HTML = f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -23,7 +64,7 @@ HTML = f"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&family=Noto+Kufi+Arabic:wght@600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1QWMDDZC1F"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-1QWMDDZC1F');</script>
 </head>
@@ -32,13 +73,33 @@ HTML = f"""<!DOCTYPE html>
 <header class="brand">
   <div class="brand-in">
     <img class="logo" src="logo-512.png?v=2" alt="معمار MEAMAR">
-    <h1>معمار</h1>
-    <div class="lat">MEAMAR</div>
-    <p>مواقع وتطبيقات أندرويد للمحلات والمشاريع — تصميم عربي، سريع، وبيشتغل على الموبايل.</p>
-    <div class="badges">
-      <span class="badge">تصميم عربي RTL</span>
-      <span class="badge">تطبيق أندرويد</span>
-      <span class="badge">متجر وحجز</span>
+    <div>
+      <h1>معمار</h1>
+      <div class="lat">MEAMAR</div>
+    </div>
+    <div class="spacer"></div>
+    <a class="btn sm ghost" href="#contact">تواصل واتساب</a>
+  </div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-txt">
+        <div class="eyebrow"><i></i> تصميم وتنفيذ عربي بالكامل</div>
+        <h2>موقع أو تطبيق <span class="g">يليق بمشروعك</span></h2>
+        <p>مواقع وتطبيقات أندرويد للمحلات والمشاريع: تصميم عربي، سريع، وبيشتغل على الموبايل من أول ثانية.</p>
+        <div class="cta">
+          <a class="btn solid" href="#contact">اطلب مشروعك</a>
+          <a class="btn ghost" href="#works">شوف أعمالي</a>
+        </div>
+        <div class="tags" style="margin-top:14px">
+          <span class="tag">تصميم عربي RTL</span>
+          <span class="tag">تطبيق أندرويد</span>
+          <span class="tag">متجر وحجز</span>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="halo"></div>
+        {ISO}
+      </div>
     </div>
   </div>
 </header>
@@ -125,7 +186,7 @@ HTML = f"""<!DOCTYPE html>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" id="works">
     <div class="card-title">أعمالي — {n} موقع وتطبيق منشور</div>
     <p class="lead">كل اللينكات دي شغالة ومتأكد منها. دوس على أي اسم يفتح الموقع.</p>
     {works_html}
