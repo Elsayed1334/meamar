@@ -31,7 +31,7 @@ HTML = f"""<!DOCTYPE html>
 
 <header class="brand">
   <div class="brand-in">
-    <img class="logo" src="logo-512.png" alt="معمار MEAMAR">
+    <img class="logo" src="logo-512.png?v=2" alt="معمار MEAMAR">
     <h1>معمار</h1>
     <div class="lat">MEAMAR</div>
     <p>مواقع وتطبيقات أندرويد للمحلات والمشاريع — تصميم عربي، سريع، وبيشتغل على الموبايل.</p>
