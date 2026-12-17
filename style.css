@@ -186,3 +186,6 @@ footer.site a{color:var(--tq)}
   .pkg-play .btn{width:100%}
   .card{padding:15px;border-radius:18px}
 }
+/* حد أدنى 12px */
+input.inp.sm,select.inp.sm,textarea.inp.sm{font-size:12px}
+.statusbar{font-size:12px}
